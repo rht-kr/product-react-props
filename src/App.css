@@ -253,6 +253,13 @@
   background: linear-gradient(135deg, rgba(139, 92, 246, 0.36), rgba(103, 232, 249, 0.22));
 }
 
+.chip-count {
+  display: inline-block;
+  margin-left: 4px;
+  font-size: 0.7rem;
+  opacity: 0.72;
+}
+
 .result-count {
   margin-left: auto;
   color: var(--muted);

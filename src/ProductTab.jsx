@@ -16,6 +16,7 @@ const EMPTY_FORM = {
 function ProductTab() {
   const [products, setProducts] = useState(INITIAL_PRODUCTS);
   const [category, setCategory] = useState("All");
+  const [brand, setBrand] = useState("All");
   const [query, setQuery] = useState("");
   const [sortBy, setSortBy] = useState("featured");
   const [cart, setCart] = useState({});
@@ -32,11 +33,17 @@ function ProductTab() {
     }, 2100);
   };
 
+  const availableBrands = useMemo(() => {
+    const scope = category === "All" ? products : products.filter((p) => p.category === category);
+    return ["All", ...Array.from(new Set(scope.map((p) => p.brand))).sort()];
+  }, [products, category]);
+
   const filteredProducts = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = products.filter((item) => {
       const matchCategory = category === "All" || item.category === category;
-      if (!matchCategory) return false;
+      const matchBrand = brand === "All" || item.brand === brand;
+      if (!matchCategory || !matchBrand) return false;
       if (!q) return true;
       const haystack = [item.title, item.brand, item.category, ...item.features, ...item.specs]
         .join(" ")
@@ -52,7 +59,7 @@ function ProductTab() {
       sorted.sort((a, b) => (b.mrp - b.price) / b.mrp - (a.mrp - a.price) / a.mrp);
     }
     return sorted;
-  }, [products, category, query, sortBy]);
+  }, [products, category, brand, query, sortBy]);
 
   const cartItems = useMemo(() => {
     return Object.entries(cart)
@@ -142,6 +149,7 @@ function ProductTab() {
 
     setProducts((prev) => [newProduct, ...prev]);
     setCategory("All");
+    setBrand("All");
     setForm(EMPTY_FORM);
     setAddModalOpen(false);
     showToast(`Added "${newProduct.title}" via props!`);
@@ -195,6 +203,17 @@ function ProductTab() {
         </div>
 
         <label className="sort-wrap">
+          <span>Brand</span>
+          <select value={brand} onChange={(e) => setBrand(e.target.value)} aria-label="Filter by brand">
+            {availableBrands.map((item) => (
+              <option key={item} value={item}>
+                {item === "All" ? "All Brands" : item}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <label className="sort-wrap">
           <span>Sort</span>
           <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
             <option value="featured">Featured</option>
@@ -207,20 +226,26 @@ function ProductTab() {
       </section>
 
       <div className="category-row" role="tablist" aria-label="Product categories">
-        {CATEGORIES.map((cat) => (
-          <button
-            key={cat}
-            type="button"
-            role="tab"
-            aria-selected={category === cat}
-            className={`chip${category === cat ? " is-active" : ""}`}
-            onClick={() => setCategory(cat)}
-          >
-            {cat}
-          </button>
-        ))}
+        {CATEGORIES.map((cat) => {
+          const count = cat === "All" ? products.length : products.filter((p) => p.category === cat).length;
+          return (
+            <button
+              key={cat}
+              type="button"
+              role="tab"
+              aria-selected={category === cat}
+              className={`chip${category === cat ? " is-active" : ""}`}
+              onClick={() => {
+                setCategory(cat);
+                setBrand("All");
+              }}
+            >
+              {cat} <span className="chip-count">{count}</span>
+            </button>
+          );
+        })}
         <span className="result-count">
-          Showing <strong>{filteredProducts.length}</strong> of {products.length}
+          Showing <strong>{filteredProducts.length}</strong> of {products.length} products
         </span>
       </div>
 
@@ -246,6 +271,7 @@ function ProductTab() {
               onClick={() => {
                 setQuery("");
                 setCategory("All");
+                setBrand("All");
               }}
             >
               Reset Filters
