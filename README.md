@@ -1,12 +1,26 @@
-# React + Vite
+# TechGear — Product React Props Showcase
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive **React 19 + Vite** tech storefront showcasing reusable `<Product />` components driven by **array props**, live filtering, sorting, cart state, and a live **Props Inspector**.
 
-Currently, two official plugins are available:
+## Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Live:** https://rht-kr.github.io/product-react-props/
+- **Portfolio:** https://professional-portfolio-one-mauve.vercel.app
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Array Props Architecture:** Each `<Product />` receives structured `features` and `specs` arrays rendered with semantic lists and stable React `key` props
+- **Category Filters, Live Search & Sorting:** Filter by Mobile, Laptop, Tablet, Computer, Audio, and Wearables; search titles, brands, or feature props; sort by Price, Rating, or Discount
+- **Interactive Cart Drawer:** Add items, update quantities with inline steppers, see live INR (`₹`) subtotal & savings, clear cart, or test demo checkout
+- **Live Props Inspector:** Click **Inspect Props** on any card to view the exact JSON props object passed into `<Product {...item} />`
+- **Add Custom Product Modal:** Create a new product card live with comma-separated `features` and `specs` array props
+- **Responsive Glassmorphic UI:** Custom inline SVG product illustrations with zero external image dependencies
+
+## Run Locally
+
+```bash
+npm install
+npm run dev
+npm run lint
+npm run build
+```
